@@ -22,7 +22,7 @@
 ## Структура
 
 ```
-Lab9/
+Lab10/
 ├── index.html
 ├── details.html
 ├── about.html
@@ -44,6 +44,21 @@ Lab9/
 ## Джерела медіа
 
 Ілюстрації товарів і відео створено для цього проєкту на основі емодзі зі шрифту Segoe UI Emoji (Microsoft, Windows); фото зі сторонніх сайтів не використовуються.
+
+## Валідація форм (ЛР 10)
+
+Форми додавання й редагування товару (`admin.html`, `admin-edit.html?id=…`) і форма відгуку на сторінці деталей перевіряються скриптом поверх вбудованих обмежень HTML. Без JavaScript працює вбудована валідація браузера (атрибута `novalidate` у розмітці немає, `form.noValidate = true` встановлює скрипт).
+
+| Модуль | Що робить |
+|---|---|
+| `js/validators.js` | власні правила - чисті функції `(value, context)`: унікальність назви, дата не в майбутньому (дата в контексті), довжина після `trim`, залежності «наявність - кількість» і «ціна до знижки - ціна», хоча б один сезон |
+| `js/messages.js` | повідомлення для властивостей `validity`, межі беруться з атрибутів поля |
+| `js/form-validation.js` | `validateField`, `showFieldError`, `clearFieldError`, `validateForm`, `renderErrorSummary`, `connectLiveValidation` («пізно повідомити, швидко зняти» на подіях `input`, `focusout`, `change`) |
+| `js/form-data.js` | `readFormValues`, `formDataToItem` (нормалізація, числа, `null` для порожніх необов'язкових), `fillForm` |
+| `js/preview.js` | попередній перегляд: картка з шаблону ЛР 8 і об'єкт JSON |
+| `js/admin-page.js`, `js/admin-edit-page.js`, `js/feedback.js` | точки входу форм |
+
+Правила для кожного поля описано в [docs/model.md](docs/model.md).
 
 ## Пошук, фільтри, сортування й статистика (ЛР 9)
 
@@ -115,4 +130,4 @@ Lab9/
 
 ## Сайт
 
-https://konoplyai.github.io/Lab9/
+https://konoplyai.github.io/Lab10/

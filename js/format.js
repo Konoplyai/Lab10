@@ -33,6 +33,14 @@ const CATEGORY_LABELS = {
 /** Коди всіх категорій у порядку чипів (зокрема тих, де поки немає товарів). */
 export const CATEGORY_CODES = Object.keys(CATEGORY_LABELS);
 
+/** Сезони посадки або використання товару (поле seasons, ЛР 10). */
+export const SEASON_LABELS = {
+  spring: 'Весна',
+  summer: 'Літо',
+  autumn: 'Осінь',
+  winter: 'Зима',
+};
+
 /** Форми слова «товар» для лічильника вибраного. */
 export const PRODUCT_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
 

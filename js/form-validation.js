@@ -171,3 +171,60 @@ export function connectErrorSummary(summary) {
     }
   });
 }
+
+/** Перемикачі, прапорці, списки й файли перевіряються за подією change. */
+function isChoiceControl(field) {
+  return ['radio', 'checkbox', 'file'].includes(field.type) || field.tagName === 'SELECT';
+}
+
+function isValidatable(field) {
+  return ['INPUT', 'SELECT', 'TEXTAREA'].includes(field.tagName) && field.type !== 'hidden' && field.name !== '';
+}
+
+/**
+ * Перевірка під час роботи з формою - «пізно повідомити, швидко зняти»:
+ * - input: поле без показаної помилки не перевіряється; з показаною -
+ *   перевіряється на кожен символ, і помилка зникає, щойно значення коректне;
+ * - focusout (blur не спливає): текстове поле перевіряється й показує помилку;
+ * - change: перемикачі, прапорці, списки й файли - одразу після вибору;
+ * - після зміни поля повторно перевіряються залежні поля, якщо на них уже є помилка.
+ * Обробники реєструються на формі й визначають поле через event.target.
+ * getContext викликається під час кожної перевірки, тож значення інших полів свіжі.
+ */
+export function connectLiveValidation(form, { rules, dependencies = {}, getContext }) {
+  const recheckDependents = (field) => {
+    for (const name of dependencies[field.name] ?? []) {
+      const dependent = form.elements.namedItem(name);
+      if (dependent !== null && hasShownError(dependent)) {
+        checkField(dependent, rules, getContext());
+      }
+    }
+  };
+
+  form.addEventListener('input', (event) => {
+    const field = event.target;
+    if (!isValidatable(field) || isChoiceControl(field)) {
+      return;
+    }
+    if (hasShownError(field)) {
+      checkField(field, rules, getContext());
+    }
+    recheckDependents(field);
+  });
+
+  form.addEventListener('focusout', (event) => {
+    const field = event.target;
+    if (isValidatable(field) && !isChoiceControl(field)) {
+      checkField(field, rules, getContext());
+    }
+  });
+
+  form.addEventListener('change', (event) => {
+    const field = event.target;
+    if (!isValidatable(field) || !isChoiceControl(field)) {
+      return;
+    }
+    checkField(getGroupMembers(field)[0], rules, getContext());
+    recheckDependents(field);
+  });
+}

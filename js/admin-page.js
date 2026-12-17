@@ -3,8 +3,8 @@
  */
 import { products } from './data.js';
 import { requireElement } from './dom.js';
-import { PRODUCT_RULES } from './validators.js';
-import { connectErrorSummary, renderErrorSummary, validateForm } from './form-validation.js';
+import { PRODUCT_DEPENDENCIES, PRODUCT_RULES } from './validators.js';
+import { connectErrorSummary, connectLiveValidation, renderErrorSummary, validateForm } from './form-validation.js';
 import { readFormValues } from './form-data.js';
 
 const form = requireElement('#product-form');
@@ -24,6 +24,8 @@ function todayIso() {
 function buildContext() {
   return { items: products, currentId: null, today: todayIso(), values: readFormValues(form) };
 }
+
+connectLiveValidation(form, { rules: PRODUCT_RULES, dependencies: PRODUCT_DEPENDENCIES, getContext: buildContext });
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();

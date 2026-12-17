@@ -12,6 +12,7 @@
  * }
  */
 import { normalize } from './collection.js';
+import { CHAR_FORMS, pluralize } from './format.js';
 
 /** Текст після нормалізації: без пробілів по краях, кілька пробілів - один. */
 export function normalizeText(value) {
@@ -37,7 +38,9 @@ export function validateTrimmedLength(value, context) {
   if (min <= 0 || String(value) === '') {
     return '';
   }
-  return length < min ? `Введіть щонайменше ${min} символів без урахування пробілів (зараз ${length})` : '';
+  return length < min
+    ? `Введіть щонайменше ${min} ${pluralize(min, CHAR_FORMS)} без урахування пробілів (зараз ${length})`
+    : '';
 }
 
 /** Дата надходження не пізніше за сьогодні (сьогодні передається в контексті). */

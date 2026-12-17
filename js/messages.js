@@ -5,7 +5,7 @@
  * Особливі тексти поле може задати атрибутами data-missing-message
  * і data-pattern-message.
  */
-import { formatDate } from './format.js';
+import { CHAR_FORMS, formatDate, pluralize } from './format.js';
 
 function formatLimit(field, value) {
   return field.type === 'date' ? formatDate(value) : value;
@@ -36,8 +36,8 @@ const MESSAGES = {
     ? 'Введіть адресу пошти у форматі name@example.com'
     : 'Введіть значення у правильному форматі'),
   patternMismatch: (field) => field.dataset.patternMessage ?? 'Значення не відповідає потрібному формату',
-  tooShort: (field) => `Введіть щонайменше ${field.minLength} символів (зараз ${field.value.length})`,
-  tooLong: (field) => `Введіть не більше ${field.maxLength} символів (зараз ${field.value.length})`,
+  tooShort: (field) => `Введіть щонайменше ${field.minLength} ${pluralize(field.minLength, CHAR_FORMS)} (зараз ${field.value.length})`,
+  tooLong: (field) => `Введіть не більше ${field.maxLength} ${pluralize(field.maxLength, CHAR_FORMS)} (зараз ${field.value.length})`,
   rangeUnderflow: (field) => (field.type === 'date'
     ? `Дата має бути не раніше ${formatLimit(field, field.min)}`
     : `Вкажіть значення не менше ${field.min}`),

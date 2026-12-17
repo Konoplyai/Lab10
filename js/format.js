@@ -41,6 +41,9 @@ export const SEASON_LABELS = {
   winter: 'Зима',
 };
 
+/** Форми слова «символ» для повідомлень про довжину. */
+export const CHAR_FORMS = { one: 'символ', few: 'символи', many: 'символів', other: 'символу' };
+
 /** Форми слова «товар» для лічильника вибраного. */
 export const PRODUCT_FORMS = { one: 'товар', few: 'товари', many: 'товарів', other: 'товару' };
 

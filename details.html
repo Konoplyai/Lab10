@@ -10,6 +10,7 @@
   <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/main.css">
   <script type="module" src="./js/details-page.js"></script>
+  <script type="module" src="./js/feedback.js"></script>
 </head>
 <body class="page">
   <a class="skip-link" href="#main">Перейти до основного вмісту</a>
@@ -97,51 +98,57 @@
           <section class="product__section review" id="review" aria-labelledby="review-title">
             <h2 id="review-title">Відгук</h2>
             <p>Поділіться враженнями про товар: як зійшло насіння, як прижився саджанець, чи зручний інструмент. Поля з позначкою «обов'язково» потрібно заповнити.</p>
+            <div class="error-summary" id="review-form-errors" tabindex="-1" hidden></div>
+            <p class="form__status" id="review-form-status" aria-live="polite"></p>
             <form class="form review-form" id="review-form" action="./details.html" method="get">
               <input type="hidden" name="id" value="">
               <input type="hidden" name="productId" value="">
               <p class="form__field">
                 <label class="form__label" for="review-name">Ім'я</label>
-                <input class="form__input" type="text" id="review-name" name="authorName" maxlength="60" autocomplete="name">
+                <input class="form__input" type="text" id="review-name" name="authorName" maxlength="60" autocomplete="name" aria-describedby="review-name-error">
+                <span class="form__error" id="review-name-error"></span>
               </p>
               <p class="form__field">
                 <label class="form__label" for="review-email">Електронна пошта (обов'язково)</label>
-                <input class="form__input" type="email" id="review-email" name="email" required autocomplete="email" aria-describedby="review-email-hint">
+                <input class="form__input" type="email" id="review-email" name="email" required autocomplete="email" data-missing-message="Вкажіть електронну пошту: на неї ми відповімо на відгук" aria-describedby="review-email-hint review-email-error">
                 <span class="form__hint" id="review-email-hint">Не публікується, потрібна лише для зворотного зв'язку.</span>
+                <span class="form__error" id="review-email-error"></span>
               </p>
               <p class="form__field">
                 <label class="form__label" for="review-phone">Телефон</label>
-                <input class="form__input" type="tel" id="review-phone" name="phone" pattern="\+380[0-9]{9}" autocomplete="tel" aria-describedby="review-phone-hint">
+                <input class="form__input" type="tel" id="review-phone" name="phone" pattern="\+380[0-9]{9}" autocomplete="tel" data-pattern-message="Телефон: +380 і дев'ять цифр без пробілів, наприклад +380501234567" aria-describedby="review-phone-hint review-phone-error">
                 <span class="form__hint" id="review-phone-hint">Необов'язково. Формат: +380 і дев'ять цифр без пробілів, наприклад +380501234567.</span>
+                <span class="form__error" id="review-phone-error"></span>
               </p>
               <fieldset class="form__group">
                 <legend class="form__legend">Оцінка (обов'язково)</legend>
                 <div class="form__options">
                   <span class="form__option">
-                    <input class="form__check" type="radio" id="review-rating-1" name="rating" value="1" required>
+                    <input class="form__check" type="radio" id="review-rating-1" name="rating" value="1" required data-missing-message="Оберіть оцінку від 1 до 5" aria-describedby="review-rating-error">
                     <label for="review-rating-1">1 — погано</label>
                   </span>
                   <span class="form__option">
-                    <input class="form__check" type="radio" id="review-rating-2" name="rating" value="2">
+                    <input class="form__check" type="radio" id="review-rating-2" name="rating" value="2" aria-describedby="review-rating-error">
                     <label for="review-rating-2">2</label>
                   </span>
                   <span class="form__option">
-                    <input class="form__check" type="radio" id="review-rating-3" name="rating" value="3">
+                    <input class="form__check" type="radio" id="review-rating-3" name="rating" value="3" aria-describedby="review-rating-error">
                     <label for="review-rating-3">3</label>
                   </span>
                   <span class="form__option">
-                    <input class="form__check" type="radio" id="review-rating-4" name="rating" value="4">
+                    <input class="form__check" type="radio" id="review-rating-4" name="rating" value="4" aria-describedby="review-rating-error">
                     <label for="review-rating-4">4</label>
                   </span>
                   <span class="form__option">
-                    <input class="form__check" type="radio" id="review-rating-5" name="rating" value="5">
+                    <input class="form__check" type="radio" id="review-rating-5" name="rating" value="5" aria-describedby="review-rating-error">
                     <label for="review-rating-5">5 — чудово</label>
                   </span>
                 </div>
+                <span class="form__error" id="review-rating-error"></span>
               </fieldset>
               <p class="form__field">
                 <label class="form__label" for="review-place">Де вирощували</label>
-                <input class="form__input" type="text" id="review-place" name="growingPlace" list="growing-places" maxlength="40" autocomplete="off" aria-describedby="review-place-hint">
+                <input class="form__input" type="text" id="review-place" name="growingPlace" list="growing-places" maxlength="40" autocomplete="off" aria-describedby="review-place-hint review-place-error">
                 <datalist id="growing-places">
                   <option value="Опалювана теплиця"></option>
                   <option value="Плівкова теплиця"></option>
@@ -149,15 +156,18 @@
                   <option value="Балкон або підвіконня"></option>
                 </datalist>
                 <span class="form__hint" id="review-place-hint">Оберіть із підказок або введіть свій варіант.</span>
+                <span class="form__error" id="review-place-error"></span>
               </p>
               <p class="form__field">
                 <label class="form__label" for="review-comment">Коментар (обов'язково)</label>
-                <textarea class="form__input form__input--textarea" id="review-comment" name="comment" required minlength="10" maxlength="1000" rows="5" aria-describedby="review-comment-hint"></textarea>
-                <span class="form__hint" id="review-comment-hint">Від 10 до 1000 символів.</span>
+                <textarea class="form__input form__input--textarea" id="review-comment" name="comment" required minlength="10" maxlength="1000" rows="5" aria-describedby="review-comment-hint review-comment-error"></textarea>
+                <span class="form__hint" id="review-comment-hint">Від 10 до 1000 символів без урахування пробілів на краях.</span>
+                <span class="form__error" id="review-comment-error"></span>
               </p>
               <p class="form__field form__field--check">
-                <input class="form__check" type="checkbox" id="review-agree" name="agree" value="true" required>
+                <input class="form__check" type="checkbox" id="review-agree" name="agree" value="true" required data-missing-message="Потрібна ваша згода з правилами публікації: без неї ми не можемо показати відгук на сайті" aria-describedby="review-agree-error">
                 <label for="review-agree">Погоджуюся з правилами публікації відгуків (обов'язково)</label>
+                <span class="form__error" id="review-agree-error"></span>
               </p>
               <p class="form__actions">
                 <button class="button button--primary" type="submit">Надіслати відгук</button>
